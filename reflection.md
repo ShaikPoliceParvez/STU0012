@@ -1,0 +1,7 @@
+This challenge felt like a small investigation where I had to piece together clues from different parts of the dataset. Instead of just running code, I had to think about why certain books or reviews looked suspicious and how the hidden token might have been planted. The first part showed me how useful it is to filter data carefully and work step by step instead of jumping straight into conclusions.
+
+Finding the manipulated book by matching my personal hash made the task feel more interactive, almost like searching for a signature left behind on purpose. The process of scanning reviews and linking results back to the book dataset helped me understand the importance of cross-referencing information when working with large files.
+
+The final part, FLAG3, was the most interesting. Labeling reviews based on how “real” or “fake” they sounded required actual interpretation of the text, not just numbers. Using a simple model and SHAP helped me see which words genuinely contributed to meaningful reviews. It was a good reminder that explainability isn’t only for complex models; even small pipelines can reveal useful insights.
+
+Overall, the challenge improved my confidence with large datasets, text processing, and building small but interpretable ML pipelines. It also made the whole process feel practical and engaging rather than just theoretical.

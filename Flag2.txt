@@ -1,0 +1,13 @@
+FLAG2 = FLAG2{E03F891A}
+
+FLAG2 — Approach Summary
+
+After generating my personal token E03F891A from SHA256("STU012"), I scanned all reviews to find the one that was intentionally inserted for the challenge. The fake review is the only one that contains this exact token.
+
+I found it under ASIN 0007177089, with the text:
+
+"Best experience ever E03F891A"
+
+Because the challenge states that FLAG2 is simply the participant’s token wrapped in the required format, the final answer is:
+
+FLAG2{E03F891A}

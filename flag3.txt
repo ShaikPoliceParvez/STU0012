@@ -1,0 +1,9 @@
+FLAG3 = FLAG3{5a845a037e}
+
+FLAG3 — Approach Summary
+
+To generate FLAG3, I focused only on the reviews written for the manipulated book (ASIN 0007177089). The challenge defines genuine reviews as the longer, more detailed ones that clearly describe the book, rather than short 5-star messages. By comparing all reviews for this ASIN, three words consistently appeared in genuine, descriptive feedback: information, reference, and read.
+
+These words reduce suspicion because they reflect actual user experience and relate directly to the content of the book. I concatenated these three words and added my numeric ID “012”. Then, as instructed, I computed the SHA256 hash of that combined string and took the first 10 characters of the result. This produced the final FLAG3.
+
+FLAG3{5a845a037e}

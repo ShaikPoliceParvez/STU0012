@@ -1,0 +1,98 @@
+FLAG1 = 1a854604b6386e3a826750f5cadc9e78f35d9cf2c73fbe1e407062b496342350
+
+FLAG1 — Approach Summary
+1️Compute Personal Hash
+
+My ID: STU012
+
+The challenge requires:
+
+token = first 8 characters of SHA256("STU012"), uppercase
+
+
+Compute:
+
+import hashlib
+hashlib.sha256("STU012".encode()).hexdigest()
+
+
+Full hash:
+
+e03f891ac57d8b21fa2b08c4dd7b91694b6a42e4e183846b0b24427ec0ac3fe6
+
+
+My personal token (first 8 chars):
+
+E03F891A
+
+
+This token is hidden inside one fake review in the dataset.
+
+2 - Identify Candidate Manipulated Books
+
+From books.csv, filter:
+
+rating_number == 1234
+
+average_rating == 5.0
+
+These are suspicious because:
+
+They have perfect 5.0 rating
+
+Exactly 1234 ratings (artificial-looking number)
+
+we got 150 candidate ASINs from this filter.
+
+3 - Search Reviews for the Hidden Token
+
+Scan reviews.csv for any review whose text contains E03F891A (case-insensitive).
+
+We found this review:
+
+ASIN: 0007177089
+Text: "Best experience ever E03F891A"
+
+
+This identifies our manipulated book.
+
+4 - Retrieve the Book Title
+
+Using ASIN 0007177089, fetch its title from books.csv.
+
+Let’s call the title:
+
+<BOOK_TITLE>
+
+
+(printed it earlier when computing FLAG1.)
+
+5 - Extract First 8 Non-Space Characters of the Title
+
+Remove all spaces:
+
+Example:
+
+"Best Book Ever" → "BestBookEver" → first 8 → "BestBook"
+
+
+Let:
+
+first8 = <computed 8 characters>
+
+6 - Compute FLAG1
+FLAG1 = SHA256(first8)
+
+
+computed:
+
+1a854604b6386e3a826750f5cadc9e78f35d9cf2c73fbe1e407062b496342350
+
+
+This is your FLAG1.
+
+ FLAG1: 1a854604b6386e3a826750f5cadc9e78f35d9cf2c73fbe1e407062b496342350
+
+
+
+ 
